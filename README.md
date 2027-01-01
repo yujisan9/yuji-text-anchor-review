@@ -132,6 +132,45 @@ context was copied elsewhere while the intended referent changed, local exact
 relocation can still succeed. No signature verification, source authenticity,
 claim support, all-input safety or semantic identity is guaranteed.
 
+## Formal verification — what has been established
+
+The exact-verification stage is supported by mathematical models, machine-checked
+verification conditions and independent regression tests. This is **partial,
+conditional formal verification**, not a machine-checked proof of the entire
+Python library. The core implementation in the published MIT 0.1.0a4 release is
+byte-identical to the implementation examined in this work.
+
+| Area | Evidence and scope |
+| --- | --- |
+| Soundness, completeness and uniqueness | Model-level conditions for local exact matching, unique-context relocation and mutually exclusive confirmation/HOLD states, under the stated contract |
+| Search termination and occurrence accounting | Arbitrary finite-length KMP local lemmas, prefix/fallback invariants, window partitioning and abstract control checked with Z3; mathematical induction composes the conditions. Conditional complexity bounds; no unconditional linear-time bound for the mixed search |
+| Correspondence to Python source | Selected actual AST-derived paths and loop transitions for exact matching, counting and confirmation/HOLD; limited refinement with explicitly assumed primitives and valid initialization |
+| Counterexamples and regression | Deliberate source mutations and independently specified outputs tested; 4,227,552 normal regression executions across Python 3.12/3.13 had zero observed mismatches. Finite testing is empirical evidence, not proof of all inputs |
+
+In the initial model checks, 92 of 117 obligations returned UNSAT for the
+negated condition, 23 SAT (reachability or counterexample controls), and two
+UNKNOWN. In the subsequent general-length work, 54 local obligations returned
+UNSAT; four additional abstract control obligations were checked using
+constrained Horn clauses. For selected AST-derived output paths, 20 conditions
+returned UNSAT, 40 SAT (including reachability and mutations), and one UNKNOWN.
+For the source-level search/control refinement, 51 conditions returned UNSAT
+(46 non-vacuous, five unreachable paths), and 17 SAT (16 detected mutations and
+one missing abstract assumption). These groups are not additive proof counts.
+UNSAT means the solver found the negated condition unsatisfiable under its
+model and assumptions; SAT and UNKNOWN are not proof successes. Some
+assumptions were validated by explicit witnesses. The solver and model remain
+part of the trusted basis.
+
+**Limitations:** valid immutable text and correctly initialized Source,
+Snapshot and Session; trusted issuance records retained independently;
+the assumed semantics of Python built-ins, Unicode, arrays, regular
+expressions, hashing and caches; available finite resources. Full
+implementation/VM equivalence, general correctness of the AST translation,
+independent kernel checking of every proof object, and unconditional
+worst-case resource bounds have not been established. This does not prove
+SHA-256 collision freedom, source authenticity, semantic identity or truth.
+The project does not claim that competing libraries lack formal verification.
+
 ## Measured strengths, with caveats
 
 The published MIT alpha 0.1.0a4 wheel is 11,398 bytes (about 11 KB); the complete source distribution is 22,413 bytes. Zero external runtime dependencies; no external AI service or API key. The release is a pre-release; the earlier a3 license remains unchanged.
