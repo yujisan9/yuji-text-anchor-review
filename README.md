@@ -1,21 +1,42 @@
-# Text Anchor Review — Yuji Library Project
+# Text Anchor Review — A lightweight exact-matching library that complements approximate search
 
-**Lightweight. Exact. Designed to complement, not replace.**
+[日本語](README.ja.md) | [MIT release 0.1.0a4](https://github.com/yujisan9/yuji-text-anchor-review/releases/tag/v0.1.0a4)
 
-Text Anchor Review is a small, dependency-free Python library for strictly
-checking a previously issued text reference against an original and a target
-snapshot. It is a verification component, not a search engine or a fact checker.
+**Approximate search finds candidates. Text Anchor Review verifies them.**
 
-Use fuzzy search, retrieval-augmented generation (RAG), a citation verifier, or
-any other discovery system to propose candidates. Then use a separate exact
-check before confirming a local character position.
+Approximate search and AI extraction are good at finding candidates across large
+collections. Text Anchor Review adds an independent, exact verification stage:
+check literal text, location, uniqueness and independently retained issuance
+records against original and target snapshots. Confirm only when the stated
+conditions are met; otherwise leave the candidate unconfirmed (HOLD).
+It complements discovery systems instead of replacing them.
 
-- Exact half-open character ranges and context, no fuzzy promotion.
-- Source identity and local body digests bound to an issuance record.
-- Unique-context relocation across edited snapshots; ambiguous results stay
-  unconfirmed.
-- Offline runtime, no model calls, no API keys, zero third-party runtime
-  dependencies.
+## What it does well / what it does not do
+
+| Strength | Limitation or outside scope |
+| --- | --- |
+| Literal character-level equality | Fuzzy search, spelling variations and paraphrases |
+| Exact local character positions | Semantic understanding |
+| Conditional relocation across edited snapshots | Tracking an anchor whose original exact context has changed |
+| Full overlapping occurrence counts | Guessing which ambiguous candidate is intended |
+| Source identifiers, snapshot digest and trusted issuance record comparison | Authenticating a source, proving a claim or establishing factual truth |
+
+## How the stages work together
+
+1. Approximate search, AI extraction or RAG proposes candidates.
+2. The caller verifies the intended selection against the original text and retains a trusted issuance record independently.
+3. Text Anchor Review compares the submitted record and the target snapshot under its exact contract.
+4. A qualifying result confirms a local position; an ambiguous, changed, unknown or out-of-budget candidate stays unconfirmed.
+
+## When to use it
+
+- Deep research and RAG: check local citation positions against retained text.
+- Citation/source management: verify source identity fields and local snapshot digests.
+- Document revision and data audits: relocate an unchanged, unique context or hold when it cannot be established.
+
+Do not use it as a fuzzy search engine, semantic similarity model, fact checker,
+source authentication service, or a universal high-speed substring search.
+For a simple one-document match, Python's standard library may be sufficient.
 
 ## Install
 
@@ -105,9 +126,7 @@ claim support, all-input safety or semantic identity is guaranteed.
 
 ## Measured strengths, with caveats
 
-The precursor with identical runtime source had a 10,029-byte wheel and no
-runtime dependencies. Documentation and license changes alter distribution size;
-the final wheel must be measured separately.
+The published MIT alpha 0.1.0a4 wheel is 11,398 bytes (about 11 KB); the complete source distribution is 22,413 bytes. Zero external runtime dependencies; no external AI service or API key. The release is a pre-release; the earlier a3 license remains unchanged.
 
 Earlier same-contract regression work exercised 4,227,552 normal test
 executions across CPython 3.12 and 3.13 with zero observed mismatches
@@ -126,7 +145,7 @@ When only status and position are needed, a simpler Python implementation
 can be faster. Existing search and citation libraries can cover many use cases;
 we do not claim novelty, universal speed superiority or market adoption.
 
-A rerun with the included synthetic benchmark during release preparation produced library/stdlib query medians of 14.94/191.99 ms (12.85x) on Python 3.12.16 and 15.33/152.06 ms (9.92x) on Python 3.13.5; prebuilt snapshots, five alternating batches of three queries each. The performance claim is limited to this dense full-output scenario.
+The MIT a4 release-preparation rerun produced library/stdlib query medians of 16.42/206.49 ms (12.57x) on Python 3.12.16 and 14.44/147.75 ms (10.23x) on Python 3.13.5; prebuilt snapshots, five alternating batches of three queries each. Clean installation of the externally downloaded release passed 40/40 tests on each interpreter. The performance claim is limited to this dense full-output scenario.
 
 A synthetic reproduction script is included in
 `benchmarks/compare_full.py`. Run it locally after installation. It reports
@@ -197,3 +216,7 @@ with AI assistance. No third-party endorsement or affiliation is implied.
 For bug reports, include a minimal synthetic example, Python version, expected
 and actual state and reproducibility. Never include confidential documents,
 credentials or personal information.
+
+**Yuji Library Project**
+
+*Lightweight. Exact. Designed to complement, not replace.*
