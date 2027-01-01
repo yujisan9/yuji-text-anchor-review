@@ -19,13 +19,13 @@ check before confirming a local character position.
 
 ## Install
 
-Python 3.12 or 3.13 is required. This is an alpha release.
+Python 3.12 or 3.13 is required. This is the 0.1.0a4 alpha release, under the MIT License. No runtime behavior changed from 0.1.0a3.
 Use a supplied wheel or source archive in an isolated environment. The
 distribution name is `yuji-text-anchor-review`; the import name is
-`text_anchor_review`. Download the wheel or source archive from the project release. This README does not imply availability on PyPI.
+`text_anchor_review`. Download the wheel or complete source distribution from the [0.1.0a4 release](https://github.com/yujisan9/yuji-text-anchor-review/releases/tag/v0.1.0a4). This README does not imply availability on PyPI.
 
 ```sh
-python -m pip install --no-deps ./yuji_text_anchor_review-0.1.0a3-py3-none-any.whl
+python -m pip install --no-deps ./yuji_text_anchor_review-0.1.0a4-py3-none-any.whl
 ```
 
 ## Example: broad discovery, strict confirmation
@@ -133,12 +133,67 @@ A synthetic reproduction script is included in
 its own timing, same-contract checks, Python version and size; the measured
 results will vary. The detailed private research corpus is not distributed.
 
+## Optional: combine with LangExtract (independent example)
+
+[LangExtract](https://github.com/google/langextract) identifies extraction
+candidates and aligns them to source text. A token-level exact match is not
+necessarily a literal character match. Even with fuzzy and partial matching
+disabled, case and whitespace can differ. This is a difference in contracts,
+not a defect in LangExtract.
+
+For one document, a range check and direct Python slice comparison are often
+all you need. For edited documents and separately retained issuance records,
+Text Anchor Review provides an additional packaged exact-verification stage.
+A candidate is not a trusted receipt: validate bounds, text and the intended
+selection first, then retain the issued record independently. If a literal
+occurs multiple times and no authoritative selection is available, keep it
+unconfirmed.
+
+The attached source distribution includes examples/langextract_example.py,
+an independent example using LangExtract 1.7.3's actual Resolver with fixed
+JSON output (no LLM call). Install LangExtract separately with
+python -m pip install langextract==1.7.3, install this release's wheel, extract
+the source distribution and run python examples/langextract_example.py from
+its root. LangExtract is **not** a runtime dependency of this package.
+The example produces:
+
+- CONTEXT_EXACT_RELOCATED 14
+- CONTEXT_AMBIGUOUS None
+- CONTEXT_CHANGED_TERM_PRESENT None
+
+In a controlled Python 3.12.16 test, the separate candidate gate agreed with
+an independent slice-based oracle on 212/212 synthetic fixtures **for each of two
+resolver policies**. This is gate-decision agreement, not 212 accepted
+extractions: 65 unique literal positions were accepted, 139 held, and eight
+literal positions were not recovered from the candidate output. In 150
+synthetic revision cases, four originals were held before issuance; on the
+remaining 146, both this library and a standard-Python full-contract
+implementation agreed with the independent oracle (71 confirmations,
+75 nonconfirmations). Eight deliberate invalid-range/body mutations were
+rejected. The actual public lx.extract API was also exercised with a local
+fixed-output model. Real LLM accuracy and independent production adoption are
+not established. A simple Python implementation can substitute for this
+contract; the advantage here is a small, tested, packaged interface.
+
+This is an unofficial, independently tested example, not an official
+integration, partnership or endorsement by Google. LangExtract has its own
+[Apache-2.0 license](https://github.com/google/langextract/blob/main/LICENSE);
+we do not redistribute its code or change its license.
+
 ## License and feedback
 
-Licensed under [PolyForm Noncommercial 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0). See LICENSE and NOTICE for the terms and notice requirements. Free for permitted noncommercial uses; general commercial use requires separate permission. This is source-available software, not an OSI-approved open-source license. See the full license for covered organizations, permitted uses, redistribution, modification and limitations. No third-party endorsement or affiliation is implied.
+Starting with **0.1.0a4**, this project release is licensed under the
+[MIT License](https://opensource.org/license/mit) (SPDX: MIT). Commercial
+and noncommercial use, modification, redistribution, sublicensing and sale
+are permitted under its terms, including retention of the copyright and
+permission notices. See LICENSE and NOTICE. This license covers only the
+released software and associated documentation; it does not license any
+other project or assets. The earlier separately distributed 0.1.0a3
+remains available under its original PolyForm Noncommercial 1.0.0 terms;
+use 0.1.0a4 for MIT-licensed distribution.
 
-Project direction and release: Yuji Library Project, developed and validated with AI assistance.
-
-For public bug reports, include a minimal synthetic example, Python version,
-expected and actual state, and whether the result is reproducible. Never
-include private source documents, credentials or personal data.
+Project direction and release: Yuji Library Project, developed and validated
+with AI assistance. No third-party endorsement or affiliation is implied.
+For bug reports, include a minimal synthetic example, Python version, expected
+and actual state and reproducibility. Never include confidential documents,
+credentials or personal information.
