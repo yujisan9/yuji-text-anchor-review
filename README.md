@@ -2,14 +2,22 @@
 
 [日本語](README.ja.md) | [MIT release 0.1.0a4](https://github.com/yujisan9/yuji-text-anchor-review/releases/tag/v0.1.0a4)
 
-**Approximate search finds candidates. Text Anchor Review verifies them.**
+**Keep discovery flexible. Apply exact verification after discovery, before final confirmation.**
 
 Approximate search and AI extraction are good at finding candidates across large
-collections. Text Anchor Review adds an independent, exact verification stage:
-check literal text, location, uniqueness and independently retained issuance
-records against original and target snapshots. Confirm only when the stated
-conditions are met; otherwise leave the candidate unconfirmed (HOLD).
-It complements discovery systems instead of replacing them.
+collections. Requiring strict literal equality too early can exclude useful
+candidates because of spelling variants, paraphrases or other differences.
+Prioritize discovery breadth and flexibility while exploring. Once candidate
+discovery is complete, use Text Anchor Review where exact verification is needed
+before final confirmation and saving the results.
+
+Given the original and target text snapshots and an independently retained
+trusted issuance record, the library checks literal text, location, uniqueness
+and record consistency under its exact contract. Confirm only when the stated
+conditions are met; otherwise retain the candidate as unconfirmed (HOLD) for
+further judgment, rather than deleting it or treating its meaning as false.
+It complements discovery systems instead of replacing them. This is a recommended
+workflow, not a claim that exact checks are always inappropriate during discovery.
 
 ## What it does well / what it does not do
 
@@ -23,10 +31,10 @@ It complements discovery systems instead of replacing them.
 
 ## How the stages work together
 
-1. Approximate search, AI extraction or RAG proposes candidates.
-2. The caller verifies the intended selection against the original text and retains a trusted issuance record independently.
-3. Text Anchor Review compares the submitted record and the target snapshot under its exact contract.
-4. A qualifying result confirms a local position; an ambiguous, changed, unknown or out-of-budget candidate stays unconfirmed.
+1. **Discovery:** approximate search, AI extraction or RAG finds candidates while prioritizing breadth and flexibility.
+2. **After discovery:** the caller verifies the intended selection against the original text and retains a trusted issuance record independently.
+3. **Final verification:** before confirmation and saving, Text Anchor Review compares the submitted record and target snapshot under its exact contract.
+4. **Confirm or HOLD:** a qualifying result confirms a local position; retain ambiguous, changed, unknown or out-of-budget candidates as unconfirmed for further judgment. A HOLD does not establish that the information is false.
 
 ## When to use it
 
