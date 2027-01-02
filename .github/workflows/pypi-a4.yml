@@ -1,4 +1,4 @@
-name: Publish verified 0.1.0a4 to PyPI
+name: Publish verified 0.1.0a5 to PyPI
 
 on:
   workflow_dispatch:
@@ -7,7 +7,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: pypi-a4
+  group: pypi-a5
   cancel-in-progress: false
 
 jobs:
@@ -25,9 +25,9 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p dist
-          curl --fail --silent --show-error --location --retry 2 -o dist/yuji_text_anchor_review-0.1.0a4-py3-none-any.whl https://github.com/yujisan9/yuji-text-anchor-review/releases/download/v0.1.0a4/yuji_text_anchor_review-0.1.0a4-py3-none-any.whl
-          curl --fail --silent --show-error --location --retry 2 -o dist/yuji_text_anchor_review-0.1.0a4.tar.gz https://github.com/yujisan9/yuji-text-anchor-review/releases/download/v0.1.0a4/yuji_text_anchor_review-0.1.0a4.tar.gz
-          printf '%s\n' '2c2cc5228ca75d8e1767c6242e13755e127822f78564b3beb4bdd706829eaea7  dist/yuji_text_anchor_review-0.1.0a4-py3-none-any.whl' '9e0ddd68dacf258db0b09f5096a55202bdaf41ddcd694289804ee39500b3156a  dist/yuji_text_anchor_review-0.1.0a4.tar.gz' | sha256sum --check --strict
+          curl --fail --silent --show-error --location --retry 2 -o dist/yuji_text_anchor_review-0.1.0a5-py3-none-any.whl https://github.com/yujisan9/yuji-text-anchor-review/releases/download/v0.1.0a5/yuji_text_anchor_review-0.1.0a5-py3-none-any.whl
+          curl --fail --silent --show-error --location --retry 2 -o dist/yuji_text_anchor_review-0.1.0a5.tar.gz https://github.com/yujisan9/yuji-text-anchor-review/releases/download/v0.1.0a5/yuji_text_anchor_review-0.1.0a5.tar.gz
+          printf '%s\n' 'a12550a13532cb2afdb4330c1d69ce07469ff1c6035ed3a6af7b22e86dade849  dist/yuji_text_anchor_review-0.1.0a5-py3-none-any.whl' '7569769db6c9180b30b5990daa0bb80a4b93392b18e58f35dc1b70d43752df25  dist/yuji_text_anchor_review-0.1.0a5.tar.gz' | sha256sum --check --strict
       - name: Publish verified artifacts through PyPI Trusted Publishing
         uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
         with:
