@@ -2,22 +2,38 @@
 
 [日本語](README.ja.md) | [MIT release 0.1.0a4](https://github.com/yujisan9/yuji-text-anchor-review/releases/tag/v0.1.0a4)
 
-**Keep discovery flexible. Apply exact verification after discovery, before final confirmation.**
+**Complement approximate search. Verify exactly. Hold when uncertain.**
 
-Approximate search and AI extraction are good at finding candidates across large
-collections. Requiring strict literal equality too early can exclude useful
-candidates because of spelling variants, paraphrases or other differences.
-Prioritize discovery breadth and flexibility while exploring. Once candidate
-discovery is complete, use Text Anchor Review where exact verification is needed
-before final confirmation and saving the results.
+Find promising candidates with the search or AI tools you already use. Before
+confirming or saving them, check their literal text and location against the
+retained source, even after a document revision. Keep uncertain candidates
+unconfirmed rather than guessing or discarding them.
 
-Given the original and target text snapshots and an independently retained
-trusted issuance record, the library checks literal text, location, uniqueness
-and record consistency under its exact contract. Confirm only when the stated
-conditions are met; otherwise retain the candidate as unconfirmed (HOLD) for
-further judgment, rather than deleting it or treating its meaning as false.
-It complements discovery systems instead of replacing them. This is a recommended
-workflow, not a claim that exact checks are always inappropriate during discovery.
+Text Anchor Review is a lightweight Python library for this final verification
+step. Given the original and target snapshots and an independently retained
+trusted issuance record, it checks literal text, location, uniqueness and
+record consistency under its stated contract.
+
+- **Keep discovery flexible:** use approximate search (for example, RapidFuzz or
+  Python's `difflib`), AI extraction (for example, LangExtract), or RAG to find
+  candidates. Text Anchor Review does not replace these tools.
+- **Confirm or HOLD:** confirm a local position only when the exact conditions
+  are met; keep ambiguous, changed or otherwise unverified candidates for
+  further judgment. A HOLD is not a verdict on the truth of the information.
+- **Small footprint:** the MIT alpha wheel is 11,398 bytes, with zero external
+  runtime dependencies and no external AI service or API key required.
+
+Mathematical models and conditional formal verification support selected
+confirmation rules and termination properties of the library's internal
+matching algorithms. They are not a complete machine-checked proof of the
+Python implementation. See the contract and verification limits below, and
+choose whether the stated contract fits your application. The examples above
+are possible discovery tools, not claims of official integration or endorsement.
+
+This recommended workflow preserves breadth during discovery and applies
+strict verification where it matters. It does not imply that exact checks
+are always inappropriate earlier in the pipeline. The library does not
+validate semantic truth or authenticate sources.
 
 ## What it does well / what it does not do
 
@@ -132,6 +148,33 @@ context was copied elsewhere while the intended referent changed, local exact
 relocation can still succeed. No signature verification, source authenticity,
 claim support, all-input safety or semantic identity is guaranteed.
 
+## Design philosophy: safety and termination are distinct
+
+Text Anchor Review grew out of research on an independently developed deep
+research engine for music playlist discovery. We treat two design questions
+separately:
+
+- **Safety (avoiding false confirmation):** what conditions justify confirming
+  a result? When those conditions cannot be established, retain it as HOLD.
+- **Termination:** when should an exploration end? The parent research engine
+  uses two alternative convergence criteria: natural convergence, assessed
+  from exploration progress and new discoveries, and mathematical convergence,
+  assessed against mathematically defined stopping conditions.
+
+The parent engine's stopping policy is an OR rule: **STOP when either natural
+convergence or mathematical convergence is established.** A single round
+without new discoveries, an unavailable source, or an individual HOLD is not
+by itself evidence of convergence.
+
+In short: **hold when uncertain; stop when convergence is established.**
+
+This is the design background, not a feature claim for this package. Text
+Anchor Review provides local exact verification and HOLD outcomes; it does
+not decide when a wider research process has converged. Its internal
+finite-text matching termination properties are a separate subject of
+conditional mathematical verification, described below. Other independent
+libraries are being researched and developed.
+
 ## Formal verification — what has been established
 
 The exact-verification stage is supported by mathematical models, machine-checked
@@ -143,7 +186,7 @@ byte-identical to the implementation examined in this work.
 | Area | Evidence and scope |
 | --- | --- |
 | Soundness, completeness and uniqueness | Model-level conditions for local exact matching, unique-context relocation and mutually exclusive confirmation/HOLD states, under the stated contract |
-| Search termination and occurrence accounting | Arbitrary finite-length KMP local lemmas, prefix/fallback invariants, window partitioning and abstract control checked with Z3; mathematical induction composes the conditions. Conditional complexity bounds; no unconditional linear-time bound for the mixed search |
+| Internal matching termination and occurrence accounting | Arbitrary finite-length KMP local lemmas, prefix/fallback invariants, window partitioning and abstract control checked with Z3; mathematical induction composes the conditions. Conditional complexity bounds; no unconditional linear-time bound for the mixed search |
 | Correspondence to Python source | Selected actual AST-derived paths and loop transitions for exact matching, counting and confirmation/HOLD; limited refinement with explicitly assumed primitives and valid initialization |
 | Counterexamples and regression | Deliberate source mutations and independently specified outputs tested; 4,227,552 normal regression executions across Python 3.12/3.13 had zero observed mismatches. Finite testing is empirical evidence, not proof of all inputs |
 
