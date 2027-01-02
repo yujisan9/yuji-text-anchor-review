@@ -1,6 +1,6 @@
 # Text Anchor Review — 补充近似搜索的轻量级精确匹配库
 
-[English](README.md) | [日本語](README.ja.md) | [简体中文](README.zh-CN.md) | [한국어](README.ko.md) | [Deutsch](README.de.md) | [Français](README.fr.md) | [Español](README.es.md) | [Português](README.pt.md) | [MIT 版本 0.1.0a4](https://github.com/yujisan9/yuji-text-anchor-review/releases/tag/v0.1.0a4)
+[English](README.md) | [日本語](README.ja.md) | [简体中文](README.zh-CN.md) | [한국어](README.ko.md) | [Deutsch](README.de.md) | [Français](README.fr.md) | [Español](README.es.md) | [Português](README.pt.md) | [MIT 版本 0.1.0a4](https://github.com/yujisan9/yuji-text-anchor-review/releases/tag/v0.1.0a4) | [官方网站](https://yuji-library-project.wry-peach-5899.chatgpt.site) | [PyPI](https://pypi.org/project/yuji-text-anchor-review/)
 
 **补充近似搜索。精确核验。存在歧义时保留待定。**
 
@@ -10,9 +10,15 @@ Text Anchor Review 是用于这一最终核验环节的轻量级 Python 库。�
 
 - **保持探索灵活：** RapidFuzz、Python 的 `difflib`、LangExtract 等 AI 信息抽取工具或 RAG 可用于发现候选项，本库补充而非替代这些工具。
 - **确认或 HOLD（保留待定）：** 仅确认满足精确条件的局部位置；歧义、变化或其他未核实的候选项交由后续判断。HOLD 并不代表信息为假。
-- **轻量：** MIT alpha 版 wheel 仅 11,398 字节，无外部运行时依赖，不需要外部 AI 服务或 API 密钥。
+- **轻量：** MIT alpha 版 wheel 仅 11,398 字节，无外部运行时依赖，不需要外部 AI 服务或 API 密钥。 (0.1.0a4)
 
 数学模型与有条件的形式化验证为部分确认规则及库内匹配算法的终止性质提供依据，并非整个 Python 实现的完全机器证明。请参阅下文的契约和验证范围，自行判断是否适合应用。上述工具只是候选发现的示例，不代表官方集成或推荐。建议在探索阶段保持广度，在必要环节严格验证；这不意味着提前精确核验总是不合适。本库不验证语义真伪或来源真实性。
+
+## 保留歧义，交由后续判断
+
+HOLD 是正式的核验结果，而非失败。不把未解决的判断当作确认；将保留原因及可用证据交给后续环节。由用户、AI 或其他系统判断，并可补充信息后重新核验。调用方负责该流程；不保证自动执行或答案正确。资源限制可能导致不返回部分证据。
+
+无法确认精确位置时保留返回状态，不猜测偏移量。不匹配、不确定或资源限制均不判定信息真伪。
 
 ## 擅长与不适用的任务
 
@@ -41,10 +47,16 @@ Text Anchor Review 是用于这一最终核验环节的轻量级 Python 库。�
 
 ## 安装
 
-需要 Python 3.12 或 3.13。0.1.0a4 是 MIT 许可的 alpha 预发布版，相比 0.1.0a3 没有运行时行为变更。在隔离环境中使用提供的 wheel 或源码包。发行名为 `yuji-text-anchor-review`，导入名为 `text_anchor_review`。从 [0.1.0a4 发布页](https://github.com/yujisan9/yuji-text-anchor-review/releases/tag/v0.1.0a4) 下载 wheel 或完整源码包；本 README 不表示 PyPI 可用。
+需要 Python 3.12 或 3.13。0.1.0a4 是 MIT 许可的 alpha 预发布版，相比 0.1.0a3 没有运行时行为变更。在隔离环境中使用提供的 wheel 或源码包。发行名为 `yuji-text-anchor-review`，导入名为 `text_anchor_review`。从 [0.1.0a4 发布页](https://github.com/yujisan9/yuji-text-anchor-review/releases/tag/v0.1.0a4) 下载 wheel 或完整源码包。
 
 ```sh
 python -m pip install --no-deps ./yuji_text_anchor_review-0.1.0a4-py3-none-any.whl
+```
+
+PyPI:
+
+```sh
+python -m pip install --pre --no-deps yuji-text-anchor-review
 ```
 
 ## 示例：广泛发现，严格确认

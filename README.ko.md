@@ -1,6 +1,6 @@
 # Text Anchor Review — 근사 검색을 보완하는 경량 정밀 일치 라이브러리
 
-[English](README.md) | [日本語](README.ja.md) | [简体中文](README.zh-CN.md) | [한국어](README.ko.md) | [Deutsch](README.de.md) | [Français](README.fr.md) | [Español](README.es.md) | [Português](README.pt.md) | [MIT 릴리스 0.1.0a4](https://github.com/yujisan9/yuji-text-anchor-review/releases/tag/v0.1.0a4)
+[English](README.md) | [日本語](README.ja.md) | [简体中文](README.zh-CN.md) | [한국어](README.ko.md) | [Deutsch](README.de.md) | [Français](README.fr.md) | [Español](README.es.md) | [Português](README.pt.md) | [MIT 릴리스 0.1.0a4](https://github.com/yujisan9/yuji-text-anchor-review/releases/tag/v0.1.0a4) | [공식 웹사이트](https://yuji-library-project.wry-peach-5899.chatgpt.site) | [PyPI](https://pypi.org/project/yuji-text-anchor-review/)
 
 **근사 검색을 보완합니다. 엄밀하게 검증하고, 모호하면 보류합니다.**
 
@@ -10,9 +10,15 @@ Text Anchor Review는 이러한 최종 검증을 위한 경량 Python 라이브�
 
 - **유연한 탐색 유지:** RapidFuzz, Python의 `difflib`, LangExtract 같은 AI 추출 도구 또는 RAG로 후보를 찾을 수 있습니다. 이들을 대체하지 않고 보완합니다.
 - **확정 또는 보류(HOLD):** 정확한 조건이 성립할 때만 국소 위치를 확정하고 모호하거나 변경되었거나 검증되지 않은 후보는 후속 판단에 맡깁니다. HOLD는 정보가 거짓이라는 뜻이 아닙니다.
-- **작은 크기:** MIT alpha wheel은 11,398바이트, 외부 런타임 의존성 0, 외부 AI 서비스나 API 키 불필요.
+- **작은 크기:** MIT alpha wheel은 11,398바이트, 외부 런타임 의존성 0, 외부 AI 서비스나 API 키 불필요. (0.1.0a4)
 
 수학적 모델과 조건부 형식 검증은 일부 확정 규칙과 내부 매칭 알고리즘의 종료 성질을 뒷받침합니다. Python 구현 전체의 완전한 기계 검증은 아닙니다. 아래 계약과 검증 범위를 확인하고 적용 여부를 판단하세요. 위 탐색 도구는 예시이며 공식 통합이나 추천을 뜻하지 않습니다. 탐색의 폭을 유지하면서 필요한 단계에서 엄밀히 검증하는 권장 흐름이며, 앞 단계의 정확한 검증이 항상 부적절하다는 뜻은 아닙니다. 의미적 진실이나 출처의 진위는 검증하지 않습니다.
+
+## 모호함은 보류하고 판단을 위임합니다
+
+HOLD는 실패가 아니라 정식 검토 결과입니다. 확정할 수 없는 판단을 확정으로 바꾸지 않고 보류 이유와 이용 가능한 근거를 다음 단계에 전달합니다. 사용자, AI 또는 다른 시스템이 판단하고 필요한 정보를 추가해 재검토할 수 있습니다. 호출 애플리케이션의 책임이며 자동 실행이나 정답을 보장하지 않습니다. 자원 제한 시 부분 근거가 없을 수 있습니다.
+
+정확한 위치가 확인되지 않으면 반환 상태를 보존하고 오프셋을 추정하지 않습니다. 불일치·불확실성·자원 제한은 정보의 진위를 확정하지 않습니다.
 
 ## 잘하는 것과 범위 밖인 것
 
@@ -41,10 +47,16 @@ Text Anchor Review는 이러한 최종 검증을 위한 경량 Python 라이브�
 
 ## 설치
 
-Python 3.12 또는 3.13 필요. 0.1.0a4는 MIT 라이선스 alpha 프리릴리스이며 0.1.0a3에서 런타임 동작 변경은 없습니다. 격리 환경에서 제공 wheel 또는 소스 아카이브를 사용하세요. 배포 이름은 `yuji-text-anchor-review`, import 이름은 `text_anchor_review`입니다. [0.1.0a4 릴리스](https://github.com/yujisan9/yuji-text-anchor-review/releases/tag/v0.1.0a4)에서 다운로드하세요. 이 README는 PyPI 제공을 뜻하지 않습니다.
+Python 3.12 또는 3.13 필요. 0.1.0a4는 MIT 라이선스 alpha 프리릴리스이며 0.1.0a3에서 런타임 동작 변경은 없습니다. 격리 환경에서 제공 wheel 또는 소스 아카이브를 사용하세요. 배포 이름은 `yuji-text-anchor-review`, import 이름은 `text_anchor_review`입니다. [0.1.0a4 릴리스](https://github.com/yujisan9/yuji-text-anchor-review/releases/tag/v0.1.0a4)에서 다운로드하세요. 
 
 ```sh
 python -m pip install --no-deps ./yuji_text_anchor_review-0.1.0a4-py3-none-any.whl
+```
+
+PyPI:
+
+```sh
+python -m pip install --pre --no-deps yuji-text-anchor-review
 ```
 
 ## 예제: 폭넓게 탐색하고 엄밀하게 확정

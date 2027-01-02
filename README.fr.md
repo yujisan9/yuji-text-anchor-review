@@ -1,6 +1,6 @@
 # Text Anchor Review — Une bibliothèque légère de correspondance exacte qui complète la recherche approximative
 
-[English](README.md) | [日本語](README.ja.md) | [简体中文](README.zh-CN.md) | [한국어](README.ko.md) | [Deutsch](README.de.md) | [Français](README.fr.md) | [Español](README.es.md) | [Português](README.pt.md) | [Version MIT 0.1.0a4](https://github.com/yujisan9/yuji-text-anchor-review/releases/tag/v0.1.0a4)
+[English](README.md) | [日本語](README.ja.md) | [简体中文](README.zh-CN.md) | [한국어](README.ko.md) | [Deutsch](README.de.md) | [Français](README.fr.md) | [Español](README.es.md) | [Português](README.pt.md) | [Version MIT 0.1.0a4](https://github.com/yujisan9/yuji-text-anchor-review/releases/tag/v0.1.0a4) | [Site officiel](https://yuji-library-project.wry-peach-5899.chatgpt.site) | [PyPI](https://pypi.org/project/yuji-text-anchor-review/)
 
 **Compléter la recherche approximative. Vérifier avec exactitude. Mettre en attente en cas d'incertitude.**
 
@@ -10,9 +10,15 @@ Text Anchor Review est une bibliothèque Python légère pour cette vérificatio
 
 - **Conserver la souplesse de la recherche :** RapidFuzz, `difflib` de Python, l'extraction IA (LangExtract, par exemple) ou le RAG trouvent des candidats. Cette bibliothèque les complète sans les remplacer.
 - **Confirmer ou mettre en attente (HOLD) :** confirmer une position locale uniquement lorsque les conditions exactes sont remplies. Les candidats ambigus, modifiés ou non vérifiés restent en attente. HOLD ne juge pas la véracité de l'information.
-- **Faible empreinte :** wheel MIT alpha de 11 398 octets, aucune dépendance externe à l'exécution, aucun service IA externe ni clé API.
+- **Faible empreinte :** wheel MIT alpha de 11 398 octets, aucune dépendance externe à l'exécution, aucun service IA externe ni clé API. (0.1.0a4)
 
 Les modèles mathématiques et la vérification formelle conditionnelle étayent certaines règles de confirmation et propriétés de terminaison des algorithmes internes. Ce n'est pas une preuve complète, vérifiée par machine, de l'implémentation Python. Consultez le contrat et les limites ci-dessous pour décider si le produit convient à votre usage. Les outils cités sont des exemples, sans prétention d'intégration officielle ou de recommandation. La démarche préconisée préserve l'étendue de la recherche et applique les contrôles stricts là où ils sont nécessaires ; elle n'exclut pas les contrôles exacts en amont. La bibliothèque ne vérifie ni la vérité sémantique ni l'authenticité des sources.
+
+## Différer en cas d’ambiguïté et déléguer la décision
+
+HOLD est un résultat normal de vérification, pas un échec. Ne pas confirmer une affirmation non résolue ; transmettre le motif du report et les preuves disponibles. Une personne, une IA ou un autre système peut décider ou obtenir des informations supplémentaires et revérifier. L’application appelante pilote ce processus ; ni exécution automatique ni réponse correcte ne sont garanties. Une limite de ressources peut empêcher tout résultat partiel.
+
+Sans position exacte confirmée, conserver l’état retourné, sans inventer de décalage. Une divergence, une incertitude ou une limite ne détermine pas la vérité.
 
 ## Points forts et limites
 
@@ -41,10 +47,16 @@ Ce n'est ni un moteur de recherche floue, ni un modèle de similitude sémantiqu
 
 ## Installation
 
-Python 3.12 ou 3.13 requis. 0.1.0a4 est une préversion alpha MIT ; aucun changement du comportement à l'exécution depuis 0.1.0a3. Utilisez le wheel ou l'archive source fournis dans un environnement isolé. Nom de distribution : `yuji-text-anchor-review` ; import : `text_anchor_review`. Téléchargez le wheel ou les sources complètes depuis la [version 0.1.0a4](https://github.com/yujisan9/yuji-text-anchor-review/releases/tag/v0.1.0a4). Ce README n'implique pas une disponibilité sur PyPI.
+Python 3.12 ou 3.13 requis. 0.1.0a4 est une préversion alpha MIT ; aucun changement du comportement à l'exécution depuis 0.1.0a3. Utilisez le wheel ou l'archive source fournis dans un environnement isolé. Nom de distribution : `yuji-text-anchor-review` ; import : `text_anchor_review`. Téléchargez le wheel ou les sources complètes depuis la [version 0.1.0a4](https://github.com/yujisan9/yuji-text-anchor-review/releases/tag/v0.1.0a4). 
 
 ```sh
 python -m pip install --no-deps ./yuji_text_anchor_review-0.1.0a4-py3-none-any.whl
+```
+
+PyPI:
+
+```sh
+python -m pip install --pre --no-deps yuji-text-anchor-review
 ```
 
 ## Exemple : découverte large, confirmation stricte

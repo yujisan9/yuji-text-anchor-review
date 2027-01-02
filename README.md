@@ -1,6 +1,6 @@
 # Text Anchor Review — A lightweight exact-matching library that complements approximate search
 
-[English](README.md) | [日本語](README.ja.md) | [简体中文](README.zh-CN.md) | [한국어](README.ko.md) | [Deutsch](README.de.md) | [Français](README.fr.md) | [Español](README.es.md) | [Português](README.pt.md) | [MIT release 0.1.0a4](https://github.com/yujisan9/yuji-text-anchor-review/releases/tag/v0.1.0a4)
+[English](README.md) | [日本語](README.ja.md) | [简体中文](README.zh-CN.md) | [한국어](README.ko.md) | [Deutsch](README.de.md) | [Français](README.fr.md) | [Español](README.es.md) | [Português](README.pt.md) | [MIT release 0.1.0a4](https://github.com/yujisan9/yuji-text-anchor-review/releases/tag/v0.1.0a4) | [Official website](https://yuji-library-project.wry-peach-5899.chatgpt.site) | [PyPI](https://pypi.org/project/yuji-text-anchor-review/)
 
 **Complement approximate search. Verify exactly. Hold when uncertain.**
 
@@ -20,7 +20,7 @@ record consistency under its stated contract.
 - **Confirm or HOLD:** confirm a local position only when the exact conditions
   are met; keep ambiguous, changed or otherwise unverified candidates for
   further judgment. A HOLD is not a verdict on the truth of the information.
-- **Small footprint:** the MIT alpha wheel is 11,398 bytes, with zero external
+- **Small footprint:** the MIT alpha wheel is 11,398 bytes, with zero external (0.1.0a4)
   runtime dependencies and no external AI service or API key required.
 
 Mathematical models and conditional formal verification support selected
@@ -34,6 +34,12 @@ This recommended workflow preserves breadth during discovery and applies
 strict verification where it matters. It does not imply that exact checks
 are always inappropriate earlier in the pipeline. The library does not
 validate semantic truth or authenticate sources.
+
+## Hold uncertainty and delegate judgment
+
+HOLD is a legitimate review result, not a failure. Do not turn an unresolved claim into a confirmation. Pass the reason for withholding and any available evidence to the next stage. A person, AI, or another system can judge or obtain additional information and recheck; the calling application controls that process. No downstream action or correct answer is guaranteed. Resource-limit stops may return no partial evidence.
+
+If no exact position is confirmed, preserve the returned state and do not invent an offset. Mismatch, unresolved evidence and resource limits do not establish the truth of a claim.
 
 ## What it does well / what it does not do
 
@@ -67,10 +73,16 @@ For a simple one-document match, Python's standard library may be sufficient.
 Python 3.12 or 3.13 is required. This is the 0.1.0a4 alpha release, under the MIT License. No runtime behavior changed from 0.1.0a3.
 Use a supplied wheel or source archive in an isolated environment. The
 distribution name is `yuji-text-anchor-review`; the import name is
-`text_anchor_review`. Download the wheel or complete source distribution from the [0.1.0a4 release](https://github.com/yujisan9/yuji-text-anchor-review/releases/tag/v0.1.0a4). This README does not imply availability on PyPI.
+`text_anchor_review`. Download the wheel or complete source distribution from the [0.1.0a4 release](https://github.com/yujisan9/yuji-text-anchor-review/releases/tag/v0.1.0a4). 
 
 ```sh
 python -m pip install --no-deps ./yuji_text_anchor_review-0.1.0a4-py3-none-any.whl
+```
+
+PyPI:
+
+```sh
+python -m pip install --pre --no-deps yuji-text-anchor-review
 ```
 
 ## Example: broad discovery, strict confirmation

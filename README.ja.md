@@ -1,6 +1,6 @@
 # Text Anchor Review — 近似探索を補完する、軽量な厳密照合ライブラリ
 
-[English](README.md) | [日本語](README.ja.md) | [简体中文](README.zh-CN.md) | [한국어](README.ko.md) | [Deutsch](README.de.md) | [Français](README.fr.md) | [Español](README.es.md) | [Português](README.pt.md) | [MIT版 0.1.0a4](https://github.com/yujisan9/yuji-text-anchor-review/releases/tag/v0.1.0a4)
+[English](README.md) | [日本語](README.ja.md) | [简体中文](README.zh-CN.md) | [한국어](README.ko.md) | [Deutsch](README.de.md) | [Français](README.fr.md) | [Español](README.es.md) | [Português](README.pt.md) | [MIT版 0.1.0a4](https://github.com/yujisan9/yuji-text-anchor-review/releases/tag/v0.1.0a4) | [公式サイト](https://yuji-library-project.wry-peach-5899.chatgpt.site) | [PyPI](https://pypi.org/project/yuji-text-anchor-review/)
 
 **近似探索を補完する。厳密に照合し、曖昧なら保留する。**
 
@@ -10,11 +10,17 @@ Text Anchor Reviewは、この最終検証を担う軽量Pythonライブラリ�
 
 - **探索の自由度を維持：** RapidFuzzやPythonの `difflib` などの近似探索、LangExtractなどのAI情報抽出、RAGを候補発見に利用できます。本ライブラリはこれらを置き換えず、その後段を補完します。
 - **確定または保留：** 厳密な条件を満たす局所位置だけを確定し、曖昧・変更・未確認の候補は後続判断へ。保留は情報の真偽を意味しません。
-- **軽量・導入しやすい：** MIT版alphaのwheelは11,398バイト。実行時の外部依存ゼロ、外部AIサービス・APIキー不要。
+- **軽量・導入しやすい：** MIT版alphaのwheelは11,398バイト。実行時の外部依存ゼロ、外部AIサービス・APIキー不要。 (0.1.0a4)
 
 確定条件とライブラリ内部の照合アルゴリズムの停止性について、数学モデルと条件付き形式検証を用いて一部の性質を検証しています。Python実装全体の完全な機械証明ではありません。詳細な契約・検証範囲・限界を確認し、用途への適合性は利用者自身で判断してください。上記の探索技術との公式連携や推薦を示すものではありません。
 
 探索途中の厳密照合を否定するものではなく、発見の幅を保ちながら必要な工程で厳密な検証を行うための推奨構成です。情報の意味的な真偽や出典の真正性は判定しません。
+
+## 曖昧なら保留し、判断を委ねる
+
+保留（HOLD）は失敗ではなく、正式なレビュー結果です。確定できない判断を確定に変換せず、保留理由と利用可能な根拠を後工程へ渡します。利用者、AI、別のシステムが判断し、必要に応じ追加情報を取得して再確認します。その工程は呼出側の責務であり、自動実行や正解を保証しません。資源上限による停止では部分根拠を返さない場合があります。
+
+厳密な位置が確定しない場合は返された状態を保持し、位置を推測しません。不一致・未確認・資源上限は情報の真偽を確定するものではありません。
 
 ## 得意なこと・苦手なこと
 
@@ -43,10 +49,16 @@ Text Anchor Reviewは、この最終検証を担う軽量Pythonライブラリ�
 
 ## 導入
 
-Python 3.12/3.13対応。MIT版0.1.0a4はalpha（pre-release）です。[リリース](https://github.com/yujisan9/yuji-text-anchor-review/releases/tag/v0.1.0a4) のwheelを取得して導入してください。PyPIには未登録です。完全なソースは添付sdistを使用してください。
+Python 3.12/3.13対応。MIT版0.1.0a4はalpha（pre-release）です。[リリース](https://github.com/yujisan9/yuji-text-anchor-review/releases/tag/v0.1.0a4) のwheelを取得して導入してください。完全なソースは添付sdistを使用してください。
 
 ```sh
 python -m pip install --no-deps ./yuji_text_anchor_review-0.1.0a4-py3-none-any.whl
+```
+
+PyPI:
+
+```sh
+python -m pip install --pre --no-deps yuji-text-anchor-review
 ```
 
 ## 厳密照合の契約

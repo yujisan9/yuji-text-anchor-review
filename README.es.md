@@ -1,6 +1,6 @@
 # Text Anchor Review — Una biblioteca ligera de coincidencia exacta que complementa la búsqueda aproximada
 
-[English](README.md) | [日本語](README.ja.md) | [简体中文](README.zh-CN.md) | [한국어](README.ko.md) | [Deutsch](README.de.md) | [Français](README.fr.md) | [Español](README.es.md) | [Português](README.pt.md) | [Versión MIT 0.1.0a4](https://github.com/yujisan9/yuji-text-anchor-review/releases/tag/v0.1.0a4)
+[English](README.md) | [日本語](README.ja.md) | [简体中文](README.zh-CN.md) | [한국어](README.ko.md) | [Deutsch](README.de.md) | [Français](README.fr.md) | [Español](README.es.md) | [Português](README.pt.md) | [Versión MIT 0.1.0a4](https://github.com/yujisan9/yuji-text-anchor-review/releases/tag/v0.1.0a4) | [Sitio oficial](https://yuji-library-project.wry-peach-5899.chatgpt.site) | [PyPI](https://pypi.org/project/yuji-text-anchor-review/)
 
 **Complementar la búsqueda aproximada. Verificar con exactitud. Dejar pendiente si hay dudas.**
 
@@ -10,9 +10,15 @@ Text Anchor Review es una biblioteca ligera de Python para esta verificación fi
 
 - **Búsqueda flexible:** RapidFuzz, `difflib` de Python, extracción por IA (por ejemplo LangExtract) o RAG permiten encontrar candidatos. Esta biblioteca los complementa, no los reemplaza.
 - **Confirmar o dejar pendiente (HOLD):** confirmar una posición local únicamente si se cumplen las condiciones exactas. Los candidatos ambiguos, modificados o no verificados quedan para una decisión posterior. HOLD no determina si la información es verdadera.
-- **Tamaño reducido:** wheel MIT alpha de 11.398 bytes, sin dependencias externas en tiempo de ejecución y sin servicio de IA externo ni clave API.
+- **Tamaño reducido:** wheel MIT alpha de 11.398 bytes, sin dependencias externas en tiempo de ejecución y sin servicio de IA externo ni clave API. (0.1.0a4)
 
 Los modelos matemáticos y la verificación formal condicional respaldan algunas reglas de confirmación y propiedades de terminación de los algoritmos internos. No constituyen una demostración completa comprobada por máquina de la implementación de Python. Consulte el contrato y los límites para decidir si se ajustan a su aplicación. Las herramientas citadas son ejemplos de descubrimiento, no integraciones oficiales ni recomendaciones. El flujo recomendado conserva la amplitud de la búsqueda y aplica la verificación estricta donde importa; no implica que las comprobaciones exactas sean siempre inadecuadas en fases anteriores. No verifica la verdad semántica ni autentica fuentes.
+
+## Mantener la ambigüedad pendiente y delegar la decisión
+
+HOLD es un resultado legítimo de revisión, no un fallo. No confirmar una afirmación no resuelta; transmitir el motivo y la evidencia disponible. Una persona, una IA u otro sistema puede decidir, recopilar más información y revisar de nuevo. La aplicación llamante controla ese proceso; no se garantiza ejecución automática ni una respuesta correcta. Un límite de recursos puede impedir evidencia parcial.
+
+Sin posición exacta confirmada, conservar el estado y no inventar un desplazamiento. Una discrepancia, la incertidumbre o un límite no establecen la verdad.
 
 ## Fortalezas y límites
 
@@ -41,10 +47,16 @@ No utilizar como motor de búsqueda difusa, modelo de similitud semántica, veri
 
 ## Instalación
 
-Requiere Python 3.12 o 3.13. 0.1.0a4 es una versión preliminar alpha MIT, sin cambios de comportamiento en ejecución respecto a 0.1.0a3. Utilice wheel o archivo fuente suministrado en un ambiente aislado. Distribución: `yuji-text-anchor-review`; importación: `text_anchor_review`. Descargue wheel o distribución fuente completa desde la [versión 0.1.0a4](https://github.com/yujisan9/yuji-text-anchor-review/releases/tag/v0.1.0a4). No implica disponibilidad en PyPI.
+Requiere Python 3.12 o 3.13. 0.1.0a4 es una versión preliminar alpha MIT, sin cambios de comportamiento en ejecución respecto a 0.1.0a3. Utilice wheel o archivo fuente suministrado en un ambiente aislado. Distribución: `yuji-text-anchor-review`; importación: `text_anchor_review`. Descargue wheel o distribución fuente completa desde la [versión 0.1.0a4](https://github.com/yujisan9/yuji-text-anchor-review/releases/tag/v0.1.0a4). 
 
 ```sh
 python -m pip install --no-deps ./yuji_text_anchor_review-0.1.0a4-py3-none-any.whl
+```
+
+PyPI:
+
+```sh
+python -m pip install --pre --no-deps yuji-text-anchor-review
 ```
 
 ## Ejemplo: descubrimiento amplio, confirmación estricta
