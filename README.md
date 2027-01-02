@@ -1,6 +1,6 @@
 # Text Anchor Review — A lightweight exact-matching library that complements approximate search
 
-[日本語](README.ja.md) | [MIT release 0.1.0a4](https://github.com/yujisan9/yuji-text-anchor-review/releases/tag/v0.1.0a4)
+[English](README.md) | [日本語](README.ja.md) | [简体中文](README.zh-CN.md) | [한국어](README.ko.md) | [Deutsch](README.de.md) | [Français](README.fr.md) | [Español](README.es.md) | [Português](README.pt.md) | [MIT release 0.1.0a4](https://github.com/yujisan9/yuji-text-anchor-review/releases/tag/v0.1.0a4)
 
 **Complement approximate search. Verify exactly. Hold when uncertain.**
 

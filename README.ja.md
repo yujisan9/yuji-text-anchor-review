@@ -1,6 +1,6 @@
 # Text Anchor Review — 近似探索を補完する、軽量な厳密照合ライブラリ
 
-[English](README.md) | [MIT版 0.1.0a4](https://github.com/yujisan9/yuji-text-anchor-review/releases/tag/v0.1.0a4)
+[English](README.md) | [日本語](README.ja.md) | [简体中文](README.zh-CN.md) | [한국어](README.ko.md) | [Deutsch](README.de.md) | [Français](README.fr.md) | [Español](README.es.md) | [Português](README.pt.md) | [MIT版 0.1.0a4](https://github.com/yujisan9/yuji-text-anchor-review/releases/tag/v0.1.0a4)
 
 **近似探索を補完する。厳密に照合し、曖昧なら保留する。**
 
